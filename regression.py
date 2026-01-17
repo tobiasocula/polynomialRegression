@@ -2,8 +2,6 @@ from scipy.optimize import least_squares
 import numpy as np
 from itertools import combinations_with_replacement
 from math import comb
-from collections import Counter
-import sys
 
 def regression_2D(dpoints, p):
 
