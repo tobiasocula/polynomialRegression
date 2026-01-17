@@ -1,0 +1,515 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Polynomial regression</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#linear-regression-in-the-simple-case-when-k-2-and-m-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="Polynomial regression" class="md-header__button md-logo" aria-label="Polynomial regression" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Polynomial regression
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="Polynomial regression" class="md-nav__button md-logo" aria-label="Polynomial regression" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Polynomial regression
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#linear-regression-in-the-simple-case-when-k-2-and-m-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linear regression in the simple case when k = 2 and m = 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#polynomial-regression-p-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Polynomial regression (p &gt; 1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datapoints-of-dimension-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datapoints of dimension &gt; 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#given-1-target-components-of-the-datapoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Given &gt; 1 target components of the datapoints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#linear-regression-in-the-simple-case-when-k-2-and-m-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linear regression in the simple case when k = 2 and m = 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#polynomial-regression-p-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Polynomial regression (p &gt; 1)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datapoints-of-dimension-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datapoints of dimension &gt; 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#given-1-target-components-of-the-datapoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Given &gt; 1 target components of the datapoints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Home</h1>
+
+<p>Let <span class="arithmatex">\(A\in\mathbb{R}^{n\times k}\)</span> be the matrix of datapoints, where we're given <span class="arithmatex">\(n\)</span> datapoints of dimension <span class="arithmatex">\(k\)</span>.
+In the most general case, we will determine a polynomial function <span class="arithmatex">\(f:\mathbb{R}^{k-m}\to\mathbb{R}^m\)</span> that, when inputted a datapoint of dimension <span class="arithmatex">\(k-m\)</span> (being the first <span class="arithmatex">\(k-m\)</span> columns in the datapoints matrix), will return the best polynomial estimate of a given degree <span class="arithmatex">\(p\)</span> of the last <span class="arithmatex">\(m\)</span> dimensions of the datapoints.</p>
+<p>For this, we optimize the function <span class="arithmatex">\(F:\mathbb{R}^l\to\mathbb{R}^n\)</span>, where <span class="arithmatex">\(l\)</span> is the amount of parameters for the multivariable polynomial, which will, given a combination of parameters, return an error rate for each datapoint. We thus need to minimize its norm.</p>
+<h3 id="linear-regression-in-the-simple-case-when-k-2-and-m-1">Linear regression in the simple case when k = 2 and m = 1</h3>
+<p>In the simplest case, our datapoints are simply points in <span class="arithmatex">\(\mathbb{R}^2\)</span>.</p>
+<p>The goal is to minimize the function (meaning minimize its norm)</p>
+<p><span class="arithmatex">\(F:\mathbb{R}^2\to \mathbb{R}^n\)</span> defined as <span class="arithmatex">\(F(a,b)=
+\begin{pmatrix} ax_1+b-y_1 \\ ... \\ ax_n+b-y_n \end{pmatrix}\)</span></p>
+<p>which takes in the parameters <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span>, such that they best describe the relation between the x-values and y-values.</p>
+<p>The implementation <code>regression_2D</code> in <code>regression.py</code> returns a function <span class="arithmatex">\(f:\mathbb{R}\to\mathbb{R}\)</span> mapping an input <span class="arithmatex">\(x\)</span> to its best fit on the y-data, being <span class="arithmatex">\(f(x)=ax+b\)</span>.</p>
+<h3 id="polynomial-regression-p-1">Polynomial regression (p &gt; 1)</h3>
+<p>In the more general case where we want a polynomial approximation of order <span class="arithmatex">\(p\)</span>, we define</p>
+<p><span class="arithmatex">\(F:\mathbb{R}^{p+1}\to \mathbb{R}^n,(a_1,\dots,a_n)\mapsto
+\begin{pmatrix} a_1+a_2x_1+a_3x_{1}^2+\dots+a_{p+1}x_{1}^p \\ ...
+\\ a_1+a_2x_n+a_3x_{n}^2+\dots+a_{p+1}x_{n}^p\end{pmatrix}\)</span></p>
+<p>and we minimize this. Similarly, we return <span class="arithmatex">\(f:\mathbb{R}\to\mathbb{R}:f(x)=a_1+a_2x+a_3x^2+\dots+a_{p+1}x^p\)</span>.</p>
+<h3 id="datapoints-of-dimension-2">Datapoints of dimension &gt; 2</h3>
+<p>We can extend this further: given a table <span class="arithmatex">\(A\in\mathbb{R}^{n\times k}\)</span> of the form</p>
+<p><span class="arithmatex">\(A=\begin{pmatrix}
+x_{11} &amp; x_{12} &amp; ... &amp; x_{1(k-1)} &amp; y_1
+\\
+x_{21} &amp; x_{22} &amp; ... &amp; x_{2(k-1)} &amp; y_2
+\\ \dots \\
+x_{n1} &amp; x_{n2} &amp; ... &amp; x_{n(k-1)} &amp; y_n
+\end{pmatrix}\)</span></p>
+<p>We now optimize a similar function, now from <span class="arithmatex">\(\mathbb{R}^m\)</span> to <span class="arithmatex">\(\mathbb{R}^n\)</span>, that maps the coefficients <span class="arithmatex">\((a_1,\dots,a_n)\)</span> to, for datapoint <span class="arithmatex">\((x_{i1},\dots,x_{i(k-1)})\)</span> all multivariable (amount of variables equal to <span class="arithmatex">\(k-1\)</span> to be precise) polynomials with coefficients <span class="arithmatex">\((a_1,\dots,a_n)\)</span>, minus <span class="arithmatex">\(y_i\)</span>. This is the same principle as before, but now using multivariable polynomials. Here, <span class="arithmatex">\(m\)</span> needs to be <span class="arithmatex">\(\sum_{l=0}^p\binom{m+k-2}{k-2}=\binom{p+k-1}{p}\)</span>, where we sum from degree <span class="arithmatex">\(l=0\)</span> to <span class="arithmatex">\(p\)</span> and count the amount of monomials of degree <span class="arithmatex">\(l\)</span> in <span class="arithmatex">\(k-1\)</span> variables.</p>
+<h3 id="given-1-target-components-of-the-datapoints">Given &gt; 1 target components of the datapoints</h3>
+<p>We are now in the case where <span class="arithmatex">\(m&gt;1\)</span>.</p>
+<p>Now, <span class="arithmatex">\(A\)</span> looks like</p>
+<p><span class="arithmatex">\(A=\begin{pmatrix}
+x_{11} &amp; x_{12} &amp; ... &amp; x_{1(k-m)} &amp; y_{1(k-m+1)} &amp; ... &amp; y_{1m}
+\\
+x_{21} &amp; x_{22} &amp; ... &amp; x_{2(k-1)} &amp; y_{2(k-m+1)} &amp; ... &amp; y_{2m}
+\\ \dots \\
+x_{n1} &amp; x_{n2} &amp; ... &amp; x_{n(k-1)} &amp; y_{n(k-m+1)} &amp; ... &amp; y_{nm}
+\end{pmatrix}\)</span></p>
+<p>We use the same principle as before, but now we need to do this <span class="arithmatex">\(m\)</span>-times, for each component of each target-datapoint.</p>
+<p>Thus <span class="arithmatex">\(f\)</span> will now map from <span class="arithmatex">\(\mathbb{R}^{k-m}\)</span> to <span class="arithmatex">\(\mathbb{R}^m\)</span>.</p>
+<h3 id="examples">Examples</h3>
+<p>Below some images that serve as graphical examples.</p>
+<p>Here, we are in the simplest case where <span class="arithmatex">\(k=2\)</span> and <span class="arithmatex">\(m=1\)</span>. We chose <span class="arithmatex">\(p=3\)</span> as an example.</p>
+<p><img alt="Logo" src="assets/test_2D.png" /></p>
+<p>Now we are in the case <span class="arithmatex">\(k=3\)</span>. We chose <span class="arithmatex">\(p=1\)</span> here.</p>
+<p><img alt="Logo" src="assets/test_3D.png" /></p>
+<p>Here we are in the case <span class="arithmatex">\(k=3\)</span> and <span class="arithmatex">\(m=2\)</span>. We chose <span class="arithmatex">\(p=1\)</span> again. Notice that this is just linear regression but in 3D now.</p>
+<p><img alt="Logo" src="assets/test_parametrisation.png" /></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": [], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
